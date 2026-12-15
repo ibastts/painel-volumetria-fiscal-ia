@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#123063">
+    <title>Volumetria Fiscal • Empresa Demo</title>
+    <link rel="icon" type="image/png" href="/assets/logo-empresa_demo-isotipo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css?v=20261209_bi">
+</head>
+<body class="min-h-screen pb-16">
+
+    <!-- HEADER STICKY GLASSMORPHISM EMPRESA DEMO -->
+    <header class="sticky top-0 z-40 text-white glass-header">
+        <div class="app-shell pt-3 pb-2.5">
+            <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-3 md:gap-4">
+                <!-- Marca + Título -->
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <img src="/assets/logo-empresa_demo.png?v=2" alt="Empresa Demo" class="h-9 sm:h-10 w-auto object-contain shrink-0">
+                    <div class="border-l border-white/20 pl-3 sm:pl-4 min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h1 class="text-[22px] sm:text-2xl font-extrabold tracking-tight leading-tight">PAINEL DE VOLUMETRIA • FISCAL</h1>
+                            <button onclick="openCompConfig()" title="Alterar competência na Central de Controle" class="btn text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-[#ffd30b] hover:bg-[#dea712] text-[#0a1f3d] cursor-pointer"><span id="header-comp-badge">Comp. --</span></button>
+                        </div>
+                        <p id="header-sub" class="text-xs text-[#E2E8F0] mt-0.5 truncate">Empresa Demo • Visão consolidada</p>
+                    </div>
+                </div>
+
+                <!-- Métrica + Botões de Ação -->
+                <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 justify-between md:justify-end">
+                    <button onclick="switchTab('geral')" title="Abrir Visão Geral" class="btn bg-white/10 hover:bg-white/20 ring-1 ring-white/15 px-3.5 py-1.5 rounded-xl text-left sm:text-right cursor-pointer">
+                        <p class="text-xs text-blue-100 uppercase font-semibold tracking-wide">Pendentes</p>
+                        <p class="text-sm sm:text-base font-extrabold tab text-white"><span id="header-total">0</span> <span class="text-xs font-normal text-blue-200">Docs</span></p>
+                    </button>
+
+                    <div class="flex items-center gap-2">
+                        <!-- Menu Hover: Central Fiscal -->
+                        <div class="relative group" id="central-menu-wrap">
+                            <button id="btn-open-drawer" type="button" onclick="toggleCentralMenu(event)" class="btn px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 ring-1 ring-white/20 text-xs font-bold text-white flex items-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-sliders text-[#ffd30b]"></i>
+                                <span>Central Fiscal</span>
+                                <span id="active-team-badge" class="hidden px-1.5 py-0.5 rounded bg-[#ffd30b] text-[#0a1f3d] text-xs font-extrabold"></span>
+                                <i class="fa-solid fa-chevron-down text-xs opacity-75 group-hover:rotate-180 transition-transform duration-300 ease-out"></i>
+                            </button>
+                            <div id="central-dropdown" class="opacity-0 invisible translate-y-2 scale-[0.97] pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:scale-100 group-hover:pointer-events-auto transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] origin-top-right absolute right-0 top-full pt-2 w-72 z-50">
+                                <div class="rounded-2xl border border-white/20 shadow-2xl p-2 space-y-1 text-left" style="background: rgba(10, 31, 61, 0.94); backdrop-filter: blur(18px);">
+                                    <button type="button" onclick="toggleDrawer(true)" class="w-full px-3 py-2.5 rounded-xl hover:bg-white/10 flex items-start gap-2.5 text-left transition-colors cursor-pointer">
+                                        <i class="fa-solid fa-sliders text-[#ffd30b] mt-0.5"></i>
+                                        <div>
+                                            <p class="text-xs font-bold text-white">Painel de Controle</p>
+                                            <p class="text-xs text-blue-200/80">Competências, pastas e atualização</p>
+                                        </div>
+                                    </button>
+                                    <div class="border-t border-white/10 my-1 pt-1.5 px-2">
+                                        <p class="text-xs font-extrabold uppercase tracking-wider text-[#ffd30b]">Visão por Célula</p>
+                                    </div>
+                                    <button type="button" data-team-opt="ALL" onclick="setTeamModule('ALL')" class="w-full px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 flex items-center justify-between text-left transition-colors cursor-pointer">
+                                        <div>
+                                            <p class="text-xs font-bold text-white">Todas as Células</p>
+                                            <p class="text-xs text-blue-200/80">Painel completo (Op. II + Op. III)</p>
+                                        </div>
+                                        <i class="fa-solid fa-check text-[#ffd30b] text-xs team-check"></i>
+                                    </button>
+                                    <button type="button" data-team-opt="op3" onclick="setTeamModule('op3')" class="w-full px-3 py-2 rounded-xl hover:bg-white/10 flex items-center justify-between text-left transition-colors cursor-pointer">
+                                        <div>
+                                            <p class="text-xs font-bold text-white">Operacional III</p>
+                                            <p class="text-xs text-blue-200/80">Títulos, Serviços, Câmbio, DC-e, DAI, Apuração</p>
+                                        </div>
+                                        <i class="fa-solid fa-check text-[#ffd30b] text-xs team-check hidden"></i>
+                                    </button>
+                                    <button type="button" data-team-opt="op2" onclick="setTeamModule('op2')" class="w-full px-3 py-2 rounded-xl hover:bg-white/10 flex items-center justify-between text-left transition-colors cursor-pointer">
+                                        <div>
+                                            <p class="text-xs font-bold text-white">Operacional II</p>
+                                            <p class="text-xs text-blue-200/80">Mercadorias, CT-e, Courier, Formal, Complementares</p>
+                                        </div>
+                                        <i class="fa-solid fa-check text-[#ffd30b] text-xs team-check hidden"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button id="btn-run-all-top" onclick="runAllRoutines()" class="btn px-4 py-2 rounded-xl bg-[#ffd30b] hover:bg-[#dea712] text-xs font-extrabold text-[#0a1f3d] flex items-center gap-2 shadow-md cursor-pointer">
+                            <i id="icon-run-all-top" class="fa-solid fa-arrows-rotate"></i>
+                            <span>Executar Tudo</span>
+                        </button>
+
+                        <button onclick="toggleFullscreen()" title="Modo Telão (Tela Cheia)" class="btn px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 ring-1 ring-white/20 text-xs font-bold text-white cursor-pointer hidden sm:inline-flex">
+                            <i id="icon-fullscreen" class="fa-solid fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BARRA DE ABAS PRINCIPAIS (APENAS VISÃO GERAL) -->
+            <nav aria-label="Abas do Painel" class="nav-scroll mt-3 p-1 rounded-xl bg-white/5 border border-white/10 flex flex-nowrap items-center justify-start gap-2 overflow-x-auto">
+                <button data-tab="geral" onclick="switchTab('geral')" class="main-tab active px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Visão Geral</span>
+                </button>
+            </nav>
+        </div>
+        <div class="h-[2px] opacity-90" style="background:linear-gradient(90deg,transparent,var(--gold),transparent)"></div>
+    </header>
+
+    <!-- MODAL CENTRAL TRANSLÚCIDO: PAINEL DE CONTROLE -->
+    <div id="control-drawer-backdrop" onclick="toggleDrawer(false)" class="fixed inset-0 bg-slate-950/45 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-200"></div>
+    <div id="control-drawer-wrap" onclick="if (event.target === this) toggleDrawer(false)" class="fixed inset-0 z-50 hidden items-center justify-center p-4 pointer-events-none">
+    <aside id="control-drawer" class="w-full max-w-2xl max-h-[88vh] rounded-2xl border border-white/25 text-white shadow-2xl overflow-y-auto pointer-events-auto opacity-0 scale-95 transition-all duration-200" style="background:rgba(10, 31, 61, 0.66); backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%);">
+        <div class="p-5 space-y-5">
+            <!-- Topo do Drawer -->
+            <div class="flex items-center justify-between pb-3 border-b border-white/15">
+                <div class="flex items-center gap-3">
+                    <img src="/assets/logo-empresa_demo-isotipo.png" alt="Empresa Demo" class="w-9 h-9 rounded-lg ring-1 ring-white/20 object-cover shrink-0">
+                    <div>
+                        <h2 class="text-sm font-extrabold text-white">Central de Controle</h2>
+                        <p class="text-xs text-blue-200">Rotinas, competências e pastas</p>
+                    </div>
+                </div>
+                <button onclick="toggleDrawer(false)" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Botão Executar Tudo -->
+            <button onclick="runAllRoutines()" class="btn w-full py-2.5 rounded-xl bg-[#ffd30b] hover:bg-[#dea712] text-[#123063] font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg cursor-pointer">
+                <i class="fa-solid fa-arrows-rotate"></i>
+                <span>Executar todas as rotinas</span>
+            </button>
+
+            <!-- Status das últimas execuções -->
+            <div class="bg-white/5 border border-white/10 rounded-xl p-3 grid grid-cols-2 gap-2 text-xs">
+                <div class="flex justify-between"><span class="text-blue-200">Volumetria:</span><span id="ts-docs" class="font-mono text-slate-300">--:--:--</span></div>
+                <div class="flex justify-between"><span class="text-blue-200">Câmbio:</span><span id="ts-cambio" class="font-mono text-slate-300">--:--:--</span></div>
+                <div class="flex justify-between"><span class="text-blue-200">DC-e:</span><span id="ts-dce" class="font-mono text-slate-300">--:--:--</span></div>
+                <div class="flex justify-between"><span class="text-blue-200">Apuração:</span><span id="ts-apuracao" class="font-mono text-slate-300">--:--:--</span></div>
+            </div>
+
+            <!-- 1. Volumetria -->
+            <div class="space-y-2.5 pt-2 border-t border-white/10">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-[#ffd30b]">1. Volumetria de Documentos</p>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-xs uppercase font-bold text-blue-200 mb-1">Competência (MMAA)</label>
+                        <input id="inp-comp-docs" type="text" maxlength="4" class="w-full px-3 py-1.5 rounded-lg bg-slate-950/60 border border-white/20 text-xs font-semibold text-white focus:outline-none focus:border-[#ffd30b]">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase font-bold text-blue-200 mb-1">Ano</label>
+                        <input id="inp-ano-docs" type="text" maxlength="4" class="w-full px-3 py-1.5 rounded-lg bg-slate-950/60 border border-white/20 text-xs font-semibold text-white focus:outline-none focus:border-[#ffd30b]">
+                    </div>
+                </div>
+                <button onclick="runVolumetria()" class="btn w-full py-2 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-folder-open text-[#ffd30b]"></i>
+                    <span>Executar Volumetria</span>
+                </button>
+            </div>
+
+            <!-- 2. Busca Registrados Livre -->
+            <div class="space-y-2.5 pt-2 border-t border-white/10">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-[#ffd30b]">2. Buscar Registrados (Livre)</p>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-xs uppercase font-bold text-blue-200 mb-1">Comp. (opcional)</label>
+                        <input id="inp-comp-reg" type="text" placeholder="Ex: 1026" class="w-full px-3 py-1.5 rounded-lg bg-slate-950/60 border border-white/20 text-xs font-semibold text-white focus:outline-none focus:border-[#ffd30b]">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase font-bold text-blue-200 mb-1">Ano (opcional)</label>
+                        <input id="inp-ano-reg" type="text" placeholder="Ex: 2026" class="w-full px-3 py-1.5 rounded-lg bg-slate-950/60 border border-white/20 text-xs font-semibold text-white focus:outline-none focus:border-[#ffd30b]">
+                    </div>
+                </div>
+                <label class="flex items-center gap-2 text-xs text-blue-100 cursor-pointer">
+                    <input id="chk-reg-atual" type="checkbox" checked class="rounded accent-[#ffd30b]">
+                    <span>Pesquisar apenas no ano atual</span>
+                </label>
+                <button onclick="runRegistradosLivre()" class="btn w-full py-2 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-magnifying-glass text-[#ffd30b]"></i>
+                    <span>Buscar Registrados Geral</span>
+                </button>
+            </div>
+
+            <!-- 3. Câmbio -->
+            <div class="space-y-2.5 pt-2 border-t border-white/10">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-[#ffd30b]">3. Câmbio e Importações</p>
+                <div>
+                    <label class="block text-xs uppercase font-bold text-blue-200 mb-1">Competência Câmbio (MM.AAAA)</label>
+                    <input id="inp-comp-cambio" type="text" maxlength="7" class="w-full px-3 py-1.5 rounded-lg bg-slate-950/60 border border-white/20 text-xs font-semibold text-white focus:outline-none focus:border-[#ffd30b]">
+                </div>
+                <button onclick="runCambio()" class="btn w-full py-2 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-globe text-[#ffd30b]"></i>
+                    <span>Executar Câmbio</span>
+                </button>
+            </div>
+
+            <!-- 4. DC-e -->
+            <div class="space-y-2 pt-2 border-t border-white/10">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-[#ffd30b]">4. Volumetria DC-e</p>
+                <button onclick="runDce()" class="btn w-full py-2 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-file-pdf text-[#ffd30b]"></i>
+                    <span>Executar DC-e</span>
+                </button>
+            </div>
+
+            <!-- 5. Apuração Fiscal -->
+            <div class="space-y-2.5 pt-2 border-t border-white/10">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-[#ffd30b]">5. Apuração Fiscal</p>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-xs uppercase font-bold text-blue-200 mb-1">Competência (MMAA)</label>
+                        <input id="inp-comp-ap" type="text" maxlength="4" class="w-full px-3 py-1.5 rounded-lg bg-slate-950/60 border border-white/20 text-xs font-semibold text-white focus:outline-none focus:border-[#ffd30b]">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase font-bold text-blue-200 mb-1">Ano</label>
+                        <input id="inp-ano-ap" type="text" maxlength="4" class="w-full px-3 py-1.5 rounded-lg bg-slate-950/60 border border-white/20 text-xs font-semibold text-white focus:outline-none focus:border-[#ffd30b]">
+                    </div>
+                </div>
+                <button onclick="runApuracao()" class="btn w-full py-2 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-calculator text-[#ffd30b]"></i>
+                    <span>Executar Apuração</span>
+                </button>
+            </div>
+
+            <!-- Caminhos das Pastas (Accordion) -->
+            <div class="pt-2 border-t border-white/10">
+                <details class="group bg-white/5 border border-white/10 rounded-xl p-3">
+                    <summary class="text-xs font-bold text-white cursor-pointer flex items-center justify-between list-none">
+                        <span><i class="fa-solid fa-network-wired text-[#ffd30b] mr-2"></i>Caminhos das Pastas</span>
+                        <i class="fa-solid fa-chevron-down text-xs group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <div class="mt-3 space-y-2.5 text-xs">
+                        <div>
+                            <div class="flex justify-between mb-1"><label class="text-xs text-blue-200 font-bold uppercase">Documentos</label><span id="st-path-docs" class="text-xs"></span></div>
+                            <input id="inp-path-docs" type="text" onchange="checkPaths()" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950/60 border border-white/20 text-xs text-white">
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1"><label class="text-xs text-blue-200 font-bold uppercase">Câmbio</label><span id="st-path-cambio" class="text-xs"></span></div>
+                            <input id="inp-path-cambio" type="text" onchange="checkPaths()" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950/60 border border-white/20 text-xs text-white">
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1"><label class="text-xs text-blue-200 font-bold uppercase">DC-e</label><span id="st-path-dce" class="text-xs"></span></div>
+                            <input id="inp-path-dce" type="text" onchange="checkPaths()" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950/60 border border-white/20 text-xs text-white">
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1"><label class="text-xs text-blue-200 font-bold uppercase">Apurações</label><span id="st-path-ap" class="text-xs"></span></div>
+                            <input id="inp-path-ap" type="text" onchange="checkPaths()" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950/60 border border-white/20 text-xs text-white">
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1"><label class="text-xs text-blue-200 font-bold uppercase">Portas de Entrada (Op. 02)</label><span id="st-path-portas" class="text-xs"></span></div>
+                            <input id="inp-path-portas" type="text" onchange="checkPaths()" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950/60 border border-white/20 text-xs text-white">
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1"><label class="text-xs text-blue-200 font-bold uppercase">Planilha Correções</label><span id="st-path-correcoes" class="text-xs"></span></div>
+                            <input id="inp-path-correcoes" type="text" onchange="checkPaths()" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950/60 border border-white/20 text-xs text-white">
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1"><label class="text-xs text-blue-200 font-bold uppercase">Extratos Importação</label><span id="st-path-extratos" class="text-xs"></span></div>
+                            <input id="inp-path-extratos" type="text" onchange="checkPaths()" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950/60 border border-white/20 text-xs text-white">
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Auto-atualização -->
+            <div class="space-y-2 pt-2 border-t border-white/10">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-[#ffd30b]">Monitoramento Automático</p>
+                <div class="flex items-center justify-between gap-2">
+                    <label class="flex items-center gap-2 text-xs text-blue-100 cursor-pointer">
+                        <input id="chk-autorefresh" type="checkbox" checked onchange="setupAutoRefresh()" class="rounded accent-[#ffd30b]">
+                        <span>Atualizar automaticamente</span>
+                    </label>
+                    <select id="sel-interval" onchange="setupAutoRefresh()" class="px-2.5 py-1 rounded-lg bg-slate-950/70 border border-white/20 text-xs text-white font-semibold">
+                        <option value="15">15s</option>
+                        <option value="30" selected>30s</option>
+                        <option value="60">60s</option>
+                        <option value="300">300s</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </aside>
+    </div>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="app-shell mt-5 space-y-6">
+
+        <!-- FAIXA DE CARDS KPI COM ALTERNÂNCIA EM 2 FAIXAS -->
+        <section class="space-y-1.5">
+            <div class="flex items-center gap-2">
+                <button type="button" id="btn-kpi-prev" onclick="switchKpiPage(-1)" title="Faixa anterior" class="glass lift w-8 h-16 sm:h-20 rounded-xl flex items-center justify-center text-[#123063] hover:bg-white shrink-0 cursor-pointer">
+                    <i class="fa-solid fa-chevron-left text-xs"></i>
+                </button>
+                <div id="kpi-cards" class="flex-1 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+                <button type="button" id="btn-kpi-next" onclick="switchKpiPage(1)" title="Próxima faixa" class="glass lift w-8 h-16 sm:h-20 rounded-xl flex items-center justify-center text-[#123063] hover:bg-white shrink-0 cursor-pointer">
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+            </div>
+            <div id="kpi-nav-dots" class="flex flex-wrap items-center justify-center gap-2 text-xs text-slate-500">
+                <button type="button" onclick="setKpiPage(0)" id="kpi-dot-0" class="px-2.5 py-0.5 rounded-full font-bold cursor-pointer transition-all">Volumetria &amp; Operações (6)</button>
+                <span class="text-slate-300">•</span>
+                <button type="button" onclick="setKpiPage(1)" id="kpi-dot-1" class="px-2.5 py-0.5 rounded-full font-bold cursor-pointer transition-all">Portas de Entrada (5)</button>
+            </div>
+        </section>
+
+        <!-- ÁREA DINÂMICA DAS ABAS -->
+        <section id="tab-content" class="space-y-6"></section>
+
+    </main>
+
+    <!-- RODAPÉ SUTIL -->
+    <footer class="app-shell mt-12 text-center text-xs text-slate-500">
+        Painel Volumetria Fiscal Empresa Demo • Desenvolvido por <span id="footer-egg" class="font-semibold text-[#123063]">Autor</span>
+    </footer>
+
+    <!-- ROBOZINHO FLUTUANTE (WALL-E EMPRESA DEMO): FISCALBOT -->
+    <button id="sql-agent-fab" type="button" onclick="toggleSqlAgent()" aria-label="FiscalBot" class="fiscalbot-fab group fixed bottom-4 right-5 z-40 w-24 h-24 flex items-center justify-center cursor-pointer select-none focus:outline-none">
+        <span class="fiscalbot-aura" aria-hidden="true"></span>
+        <span class="fiscalbot-shadow" aria-hidden="true"></span>
+        <span class="fiscalbot-mood" aria-hidden="true">
+            <svg viewBox="0 0 44 26" class="w-8 h-5 overflow-visible">
+                <rect x="2" y="2" width="40" height="22" rx="11" fill="#123063" stroke="#F5C400" stroke-width="2"/>
+                <path d="M12 12 Q15 8 18 12" fill="none" stroke="#F5C400" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M26 12 Q29 8 32 12" fill="none" stroke="#F5C400" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M17 16 Q22 20 27 16" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+        </span>
+        <span class="fiscalbot-sparkle s1" aria-hidden="true">✦</span>
+        <span class="fiscalbot-sparkle s2" aria-hidden="true">✦</span>
+        <img src="/assets/walle-empresa_demo.png" alt="FiscalBot" class="fiscalbot-bot-img w-20 h-20 object-contain pointer-events-none drop-shadow-2xl">
+    </button>
+
+    <div id="sql-agent-wrap" class="fixed bottom-[124px] right-5 z-50 hidden w-[440px] max-w-[calc(100vw-2rem)] h-[460px] max-h-[calc(100vh-156px)] pointer-events-none">
+        <div id="sql-agent-modal" class="pointer-events-auto w-full h-full flex flex-col rounded-3xl border border-white/70 shadow-2xl overflow-hidden opacity-0 translate-y-3 scale-95 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]" style="background: rgba(255, 255, 255, 0.90); backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);">
+            <div class="px-4 py-3.5 bg-[#123063]/95 text-white flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0 p-0.5 overflow-visible">
+                        <img src="/assets/walle-empresa_demo.png" alt="FiscalBot" class="fiscalbot-mini-bot w-full h-full object-contain pointer-events-none">
+                    </span>
+                    <h3 class="text-xs font-extrabold truncate">FiscalBot</h3>
+                </div>
+                <button type="button" onclick="toggleSqlAgent(false)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer shrink-0">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+            </div>
+
+            <div id="sql-agent-messages" class="flex-1 overflow-y-auto p-3.5 space-y-2.5 text-xs">
+                <div class="rounded-2xl bg-white/90 border border-slate-200/80 p-3 text-slate-700 font-medium leading-relaxed">
+                    Olá, pode perguntar qualquer coisa!
+                </div>
+            </div>
+
+            <form onsubmit="sendSqlAgentQuestion(event)" autocomplete="off" class="p-3 border-t border-slate-200/70 bg-white/80 flex items-center gap-2">
+                <input id="inp-sql-agent-question" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Digite sua pergunta..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:border-[#123063]">
+                <button id="btn-sql-agent-send" type="submit" class="btn px-3.5 py-2 rounded-xl bg-[#123063] hover:bg-[#0a1f3d] text-white text-xs font-extrabold flex items-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATIONS -->
+    <div id="toast-container" class="fixed bottom-20 right-5 z-50 flex flex-col gap-2"></div>
+
+    <script src="/js/app.js?v=20261209_bi"></script>
+</body>
+</html>
