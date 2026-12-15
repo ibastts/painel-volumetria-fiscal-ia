@@ -1,0 +1,9 @@
+.env
+*.pyc
+__pycache__/
+dados/
+data_fiscal/
+senha.txt
+.venv/
+dist/
+build/
