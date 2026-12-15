@@ -1,0 +1,618 @@
+:root {
+    --ease: cubic-bezier(.16, 1, .3, 1);
+    --navy: #123063;
+    --navy-dark: #0a1f3d;
+    --navy-mid: #123063;
+    --navy-light: #5787cf;
+    --gold: #ffd30b;
+    --gold-dark: #dea712;
+    --emerald: #10B981;
+    --rose: #EF4444;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Work Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    background-color: #E8EEF6;
+    background-image:
+        radial-gradient(1000px 520px at 88% -6%, rgba(87, 135, 207, 0.30), transparent 60%),
+        radial-gradient(820px 500px at -6% 18%, rgba(18, 48, 99, 0.14), transparent 58%),
+        radial-gradient(700px 440px at 52% 96%, rgba(255, 211, 11, 0.12), transparent 65%),
+        radial-gradient(rgba(10, 31, 61, 0.04) 1px, transparent 1px);
+    background-size: auto, auto, auto, 22px 22px;
+    background-attachment: fixed;
+    color: #0a1f3d;
+    touch-action: manipulation;
+}
+
+h1, h2, h3, h4, .font-display {
+    font-family: 'Outfit', 'Segoe UI', sans-serif;
+}
+
+/* Container fluido preenchendo toda a largura em notebooks, monitores e telões */
+.app-shell {
+    width: 100%;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: clamp(0.75rem, 1.5vw, 1.75rem);
+    padding-right: clamp(0.75rem, 1.5vw, 1.75rem);
+}
+
+/* Escala proporcional para telões / 2K / 4K */
+@media (min-width: 1800px) {
+    html { font-size: 17px; }
+}
+
+@media (min-width: 2400px) {
+    html { font-size: 19px; }
+}
+
+/* Scrollbar discreta */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+/* Animações fluidas globais */
+.reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    animation: rise .55s var(--ease) forwards;
+    animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+@keyframes rise {
+    to { opacity: 1; transform: none; }
+}
+
+.tab-enter {
+    animation: stageIn .28s var(--ease) both;
+}
+
+@keyframes stageIn {
+    from { opacity: 0.72; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+}
+
+.no-refresh-anim.tab-enter,
+.no-refresh-anim .reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+.no-chart-anim .bar-grow {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+.no-chart-anim .donut-enter {
+    animation: none !important;
+    opacity: 1 !important;
+}
+
+.bar-grow {
+    transform-origin: left center;
+    animation: growX .75s var(--ease) both;
+}
+
+@keyframes growX {
+    from { transform: scaleX(0); opacity: 0.4; }
+    to { transform: scaleX(1); opacity: 1; }
+}
+
+.donut-enter {
+    animation: donutSweep .65s var(--ease) both;
+}
+
+@keyframes donutSweep {
+    from { opacity: 0; transform: rotate(-108deg) scale(0.92); }
+    to { opacity: 1; transform: rotate(-90deg) scale(1); }
+}
+
+.glass {
+    background: rgba(255, 255, 255, 0.66);
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 1rem;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 8px 24px -8px rgba(15, 23, 42, 0.08),
+        0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.glass-header {
+    background: linear-gradient(135deg, rgba(10, 31, 61, 0.96), rgba(18, 48, 99, 0.94));
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 10px 30px -12px rgba(10, 31, 61, 0.42);
+}
+
+.nav-scroll {
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+}
+
+.nav-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.lift {
+    transition: transform .34s var(--ease), box-shadow .34s var(--ease), border-color .3s var(--ease), background .3s var(--ease);
+}
+
+.lift:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        0 14px 28px -12px rgba(0, 41, 93, 0.16);
+    border-color: rgba(147, 197, 253, 0.65);
+}
+
+/* Cards e barras interativas de Correções */
+.corr-card {
+    background: rgba(255, 255, 255, 0.68);
+    border-color: rgba(203, 213, 225, 0.75);
+    transition: transform .38s var(--ease), box-shadow .38s var(--ease), border-color .34s var(--ease), background-color .34s var(--ease);
+    will-change: transform;
+}
+
+.corr-card:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.96);
+    border-color: rgba(87, 135, 207, 0.65);
+    box-shadow: 0 14px 28px -12px rgba(18, 48, 99, 0.20);
+}
+
+.corr-card.corr-card-active {
+    transform: translateY(-2px);
+    background: #FFFFFF;
+    border-color: #123063;
+    box-shadow: 0 0 0 2px rgba(18, 48, 99, 0.85), 0 12px 24px -10px rgba(18, 48, 99, 0.24);
+}
+
+.corr-bar {
+    border-left: 3px solid transparent;
+    transition: transform .34s var(--ease), background-color .34s var(--ease), border-color .34s var(--ease), box-shadow .34s var(--ease);
+    will-change: transform;
+}
+
+.corr-bar:hover {
+    transform: translateX(4px);
+    background: rgba(239, 246, 255, 0.92);
+    border-left-color: rgba(87, 135, 207, 0.75);
+}
+
+.corr-bar.corr-bar-active {
+    transform: translateX(4px);
+    background: rgba(87, 135, 207, 0.16);
+    border-left-color: #123063;
+    box-shadow: 0 6px 16px -10px rgba(18, 48, 99, 0.28);
+}
+
+.corr-bar .corr-bar-fill {
+    transition: width .7s var(--ease), filter .34s var(--ease);
+}
+
+.corr-bar:hover .corr-bar-fill,
+.corr-bar.corr-bar-active .corr-bar-fill {
+    filter: brightness(1.12);
+}
+
+.tab {
+    font-variant-numeric: tabular-nums;
+}
+
+.bar {
+    height: 4px;
+    background: rgba(226, 232, 240, 0.85);
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.bar > i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    transition: width 0.9s var(--ease);
+}
+
+/* Accordions suaves (.acc) */
+.acc {
+    transition: box-shadow .4s var(--ease), border-color .4s;
+}
+
+.acc:hover {
+    box-shadow: 0 10px 28px -14px rgba(0, 41, 93, .25);
+}
+
+.acc.open {
+    border-color: #BFDBFE;
+    box-shadow: 0 16px 36px -16px rgba(0, 41, 93, .30);
+}
+
+.hd {
+    transition: background .25s;
+}
+
+.hd:hover {
+    background: #F8FAFC;
+}
+
+.badge {
+    transition: all .35s var(--ease);
+}
+
+.acc.open .badge {
+    background: var(--navy);
+    color: #FFFFFF;
+    transform: scale(1.05);
+}
+
+.chev {
+    transition: transform .45s var(--ease);
+}
+
+.acc.open .chev {
+    transform: rotate(180deg);
+    color: var(--navy);
+}
+
+.panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .45s var(--ease);
+}
+
+.acc.open .panel {
+    grid-template-rows: 1fr;
+}
+
+.panel > div {
+    overflow: hidden;
+    min-height: 0;
+}
+
+.inner {
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity .35s, transform .4s var(--ease);
+}
+
+.acc.open .inner {
+    opacity: 1;
+    transform: none;
+    transition-delay: .08s;
+}
+
+/* Tabelas e micro-interações */
+td, th {
+    transition: background .22s var(--ease), color .2s var(--ease);
+}
+
+tbody tr {
+    transition: background-color .2s var(--ease), transform .2s var(--ease);
+}
+
+tbody tr:hover {
+    background: rgba(239, 246, 255, 0.85);
+}
+
+button, select, input {
+    transition: background-color .28s var(--ease), border-color .28s var(--ease), box-shadow .28s var(--ease), transform .26s var(--ease), color .26s var(--ease);
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+td.peak, span.peak {
+    background: #E0ECFF;
+    color: var(--navy);
+    font-weight: 700;
+    border-radius: 6px;
+}
+
+td.hi, span.hi {
+    background: #FEF3C7;
+    color: #92400E;
+    font-weight: 600;
+    border-radius: 6px;
+}
+
+td.lo, span.lo {
+    background: #DCFCE7;
+    color: #166534;
+    font-weight: 600;
+    border-radius: 6px;
+}
+
+span.crit {
+    background: #FFE4E6;
+    color: #9F1239;
+    font-weight: 700;
+    border-radius: 6px;
+}
+
+/* Abas principais do header */
+.main-tab {
+    transition: all .25s var(--ease);
+}
+
+.main-tab.active {
+    background: #FFFFFF;
+    color: #123063;
+    box-shadow: 0 4px 12px -2px rgba(10, 31, 61, .24);
+}
+
+.main-tab:not(.active) {
+    color: rgba(255, 255, 255, .86);
+}
+
+.main-tab:not(.active):hover {
+    background: rgba(255, 255, 255, .14);
+    color: #FFFFFF;
+}
+
+.sub-tab {
+    transition: all .28s var(--ease);
+}
+
+.sub-tab.active {
+    background: #123063;
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px -4px rgba(18, 48, 99, .45);
+}
+
+.sub-tab:not(.active) {
+    background: #FFFFFF;
+    color: #334155;
+    border: 1px solid #CBD5E1;
+}
+
+.sub-tab:not(.active):hover {
+    background: #F8FAFC;
+    color: #123063;
+}
+
+.btn {
+    transition: all .25s var(--ease);
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px -8px rgba(0, 41, 93, .45);
+}
+
+/* Drawer lateral de controle */
+#control-drawer-backdrop {
+    transition: opacity .36s var(--ease);
+}
+
+#control-drawer {
+    transition: opacity .36s var(--ease), transform .38s var(--ease);
+}
+
+/* Donut SVG */
+.donut-seg {
+    transition: stroke-dashoffset .8s var(--ease), stroke-width .2s;
+}
+
+/* Loader spinner */
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.spin {
+    animation: spin 0.85s linear infinite;
+}
+
+/* Cabeçalhos ordenáveis de tabela */
+th.sortable {
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+}
+
+th.sortable:hover {
+    background: #EFF6FF;
+    color: var(--navy);
+}
+
+th.sortable .sort-icon {
+    margin-left: 4px;
+    font-size: 9px;
+    opacity: 0.45;
+}
+
+th.sortable.sort-active .sort-icon {
+    opacity: 1;
+    color: var(--navy);
+}
+
+/* Otimização Mobile (Android e iOS) */
+@media (max-width: 767px) {
+    .app-shell {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+    .main-tab {
+        scroll-snap-align: start;
+        min-height: 40px;
+        padding: 0.5rem 0.75rem;
+        font-size: 12px;
+    }
+    .sub-tab, .btn, select, input[type="text"], input[type="search"] {
+        min-height: 40px;
+    }
+    .overflow-x-auto {
+        -webkit-overflow-scrolling: touch;
+    }
+    #toast-container {
+        left: 0.75rem;
+        right: 0.75rem;
+        bottom: 0.75rem;
+        align-items: stretch;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        animation-delay: 0ms !important;
+    }
+}
+
+/* ═══ Animação Cartoon do Robô FiscalBot ═══ */
+.fiscalbot-fab {
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.fiscalbot-bot-img {
+    transform-origin: center bottom;
+    animation: fiscalbotCartoonIdle 4.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    will-change: transform;
+}
+
+.fiscalbot-fab:hover .fiscalbot-bot-img {
+    animation: fiscalbotCartoonHappy 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+}
+
+.fiscalbot-fab:active .fiscalbot-bot-img {
+    transform: scale(0.92, 1.08) translateY(3px);
+}
+
+.fiscalbot-shadow {
+    position: absolute;
+    bottom: 6px;
+    width: 56px;
+    height: 11px;
+    border-radius: 999px;
+    background: radial-gradient(ellipse at center, rgba(18, 48, 99, 0.34) 0%, rgba(18, 48, 99, 0) 75%);
+    animation: fiscalbotShadowPulse 4.6s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.fiscalbot-fab:hover .fiscalbot-shadow {
+    animation: fiscalbotShadowHappy 0.85s ease-in-out infinite;
+}
+
+.fiscalbot-aura {
+    position: absolute;
+    width: 72px;
+    height: 72px;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(245, 196, 0, 0.24) 0%, rgba(18, 48, 99, 0.12) 52%, transparent 74%);
+    animation: fiscalbotAuraPulse 3.4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.fiscalbot-mood {
+    position: absolute;
+    top: -6px;
+    right: 6px;
+    opacity: 0;
+    transform: translateY(8px) scale(0.6) rotate(-8deg);
+    transition: opacity 0.28s ease, transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: fiscalbotMoodPeek 9s ease-in-out infinite;
+    pointer-events: none;
+    filter: drop-shadow(0 4px 10px rgba(18, 48, 99, 0.25));
+}
+
+.fiscalbot-fab:hover .fiscalbot-mood {
+    animation: none;
+    opacity: 1;
+    transform: translateY(-4px) scale(1.06) rotate(4deg);
+}
+
+.fiscalbot-sparkle {
+    position: absolute;
+    font-size: 13px;
+    font-weight: 900;
+    color: #F5C400;
+    text-shadow: 0 1px 4px rgba(18, 48, 99, 0.35);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.fiscalbot-sparkle.s1 { top: 4px; left: 8px; }
+.fiscalbot-sparkle.s2 { top: 18px; left: 2px; font-size: 10px; color: #3B82F6; }
+
+.fiscalbot-fab:hover .fiscalbot-sparkle.s1 {
+    opacity: 1;
+    animation: fiscalbotSparkleFloat 1.1s ease-in-out infinite;
+}
+
+.fiscalbot-fab:hover .fiscalbot-sparkle.s2 {
+    opacity: 1;
+    animation: fiscalbotSparkleFloat 1.1s ease-in-out 0.35s infinite;
+}
+
+.fiscalbot-mini-bot {
+    transform-origin: center bottom;
+    animation: fiscalbotMiniBot 2.8s ease-in-out infinite;
+    will-change: transform;
+}
+
+@keyframes fiscalbotMiniBot {
+    0%, 100% { transform: translateY(0) scale(1, 1) rotate(0deg); }
+    25% { transform: translateY(-2px) scale(0.97, 1.04) rotate(-5deg); }
+    50% { transform: translateY(0.5px) scale(1.04, 0.96) rotate(0deg); }
+    75% { transform: translateY(-2.5px) scale(0.97, 1.04) rotate(5deg); }
+}
+
+@keyframes fiscalbotCartoonIdle {
+    0%, 100% { transform: translateY(0) scale(1, 1) rotate(0deg); }
+    14% { transform: translateY(-3px) scale(0.98, 1.03) rotate(-2.5deg); }
+    28% { transform: translateY(1px) scale(1.03, 0.97) rotate(0deg); }
+    42% { transform: translateY(-2px) scale(0.99, 1.02) rotate(3deg); }
+    56% { transform: translateY(0) scale(1.02, 0.98) rotate(0deg); }
+    68% { transform: translateY(-9px) scale(0.96, 1.05) rotate(-2deg); }
+    76% { transform: translateY(1px) scale(1.05, 0.95) rotate(1.5deg); }
+    84% { transform: translateY(-3px) scale(0.99, 1.02) rotate(0deg); }
+}
+
+@keyframes fiscalbotCartoonHappy {
+    0%, 100% { transform: translateY(0) scale(1.04, 0.96) rotate(0deg); }
+    35% { transform: translateY(-11px) scale(0.95, 1.06) rotate(-5deg); }
+    65% { transform: translateY(-7px) scale(0.97, 1.04) rotate(5deg); }
+}
+
+@keyframes fiscalbotShadowPulse {
+    0%, 100% { transform: scaleX(1); opacity: 0.75; }
+    68% { transform: scaleX(0.76); opacity: 0.4; }
+    76% { transform: scaleX(1.08); opacity: 0.85; }
+}
+
+@keyframes fiscalbotShadowHappy {
+    0%, 100% { transform: scaleX(1.05); opacity: 0.8; }
+    45% { transform: scaleX(0.7); opacity: 0.35; }
+}
+
+@keyframes fiscalbotAuraPulse {
+    0%, 100% { transform: scale(0.94); opacity: 0.65; }
+    50% { transform: scale(1.12); opacity: 1; }
+}
+
+@keyframes fiscalbotMoodPeek {
+    0%, 72%, 100% { opacity: 0; transform: translateY(8px) scale(0.6) rotate(-8deg); }
+    78%, 92% { opacity: 1; transform: translateY(-2px) scale(1) rotate(3deg); }
+}
+
+@keyframes fiscalbotSparkleFloat {
+    0%, 100% { transform: translateY(0) scale(0.85) rotate(0deg); }
+    50% { transform: translateY(-6px) scale(1.2) rotate(20deg); }
+}
